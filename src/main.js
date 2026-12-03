@@ -114,7 +114,9 @@ document
     let pubkey = document.getElementById("pubkey");
     let privkey = document.getElementById("privkey");
     let pubshare = document.getElementById("pubkey-share");
-    const keys = generateX25519Identity();
+    const keys = document.getElementById("postQuantum").checked
+      ? generateHybridIdentity()
+      : generateX25519Identity();
     pubkey.value = keys.publicKey;
     privkey.value = keys.privateKey;
     pubshare.removeAttribute("hidden");
